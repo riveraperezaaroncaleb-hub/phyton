@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Control de gastos personales: registra, filtra y administra tus gastos." />
+    <title>Control de gastos | Registro rápido</title>
+    <link rel="stylesheet" href="/static/css/styles.css" />
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="contenedor">
+        <p class="etiqueta">Finanzas personales</p>
+        <h1>Control de gastos</h1>
+        <p class="bajada">Registra un gasto en segundos y revisa cuánto llevas acumulado.</p>
+      </div>
+    </header>
+
+    <main class="contenedor principal">
+      <section class="resumen" aria-label="Resumen de gastos">
+        <article class="tarjeta-resumen">
+          <span class="resumen__titulo">Total registrado</span>
+          <strong id="total-monto" class="resumen__valor">—</strong>
+        </article>
+        <article class="tarjeta-resumen">
+          <span class="resumen__titulo">Gastos registrados</span>
+          <strong id="total-cantidad" class="resumen__valor">0</strong>
+        </article>
+        <button id="btn-nuevo" class="btn btn--primario btn--grande" type="button">+ Nuevo gasto</button>
+      </section>
+
+      <section class="panel" aria-labelledby="titulo-listado">
+        <div class="panel__cabecera">
+          <h2 id="titulo-listado">Tus gastos</h2>
+          <div class="filtros">
+            <label class="busqueda">
+              <span class="sr-only">Buscar por descripción o categoría</span>
+              <input id="buscar" type="search" placeholder="Buscar gasto…" autocomplete="off" />
+            </label>
+            <label>
+              <span class="sr-only">Filtrar por categoría</span>
+              <select id="filtro-categoria">
+                <option value="">Todas las categorías</option>
+                <option value="Alimentación">Alimentación</option>
+                <option value="Transporte">Transporte</option>
+                <option value="Vivienda">Vivienda</option>
+                <option value="Ocio">Ocio</option>
+                <option value="Salud">Salud</option>
+                <option value="Otros">Otros</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div id="mensaje-error" class="aviso aviso--error" role="alert" hidden></div>
+        <div id="mensaje-exito" class="aviso aviso--exito" role="status" hidden></div>
+
+        <div id="contenedor-lista" class="lista" aria-live="polite">
+          <div class="estado">
+            <span class="spinner" aria-hidden="true"></span>
+            <p>Cargando gastos…</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <div class="contenedor">API REST + SQLite · Los datos se guardan en el servidor</div>
+    </footer>
+
+    <dialog id="modal-gas" class="modal" aria-labelledby="titulo-modal">
+      <form id="form-gas" class="formulario" novalidate>
+        <div class="modal__cabecera">
+          <h2 id="titulo-modal">Nuevo gasto</h2>
+          <button id="btn-cerrar" class="btn-icono" type="button" aria-label="Cerrar formulario">×</button>
+        </div>
+
+        <p id="error-formulario" class="aviso aviso--error" role="alert" hidden></p>
+
+        <label class="campo">
+          <span>Descripción</span>
+          <input id="descripcion" name="descripcion" type="text" maxlength="80" required placeholder="Ej: Almuerzo en la esquina" />
+          <small class="error-campo" data-error="descripcion" hidden></small>
+        </label>
+
+        <div class="campo-doble">
+          <label class="campo">
+            <span>Monto</span>
+            <input id="monto" name="monto" type="number" min="0.01" max="1000000000" step="0.01" required placeholder="0,00" />
+            <small class="error-campo" data-error="monto" hidden></small>
+          </label>
+          <label class="campo">
+            <span>Fecha</span>
+            <input id="fecha" name="fecha" type="date" required />
+            <small class="error-campo" data-error="fecha" hidden></small>
+          </label>
+        </div>
+
+        <label class="campo">
+          <span>Categoría</span>
+          <select id="categoria" name="categoria" required>
+            <option value="Alimentación">Alimentación</option>
+            <option value="Transporte">Transporte</option>
+            <option value="Vivienda">Vivienda</option>
+            <option value="Ocio">Ocio</option>
+            <option value="Salud">Salud</option>
+            <option value="Otros">Otros</option>
+          </select>
+          <small class="error-campo" data-error="categoria" hidden></small>
+        </label>
+
+        <div class="modal__acciones">
+          <button id="btn-cancelar" class="btn btn--secundario" type="button">Cancelar</button>
+          <button id="btn-guardar" class="btn btn--primario" type="submit">Guardar gasto</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/static/js/app.js" defer></script>
+  </body>
+</html>
