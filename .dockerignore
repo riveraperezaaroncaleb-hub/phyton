@@ -1,7 +1,0 @@
-.env
-data/*.db
-server
-server.exe
-.git/
-.DS_Store
-*.log
